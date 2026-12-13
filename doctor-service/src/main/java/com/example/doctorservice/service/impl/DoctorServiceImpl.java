@@ -1,6 +1,8 @@
 package com.example.doctorservice.service.impl;
 
 import com.example.doctorservice.dto.res.DoctorResponseDTO;
+import com.example.doctorservice.entity.Doctor;
+import com.example.doctorservice.exception.ResourceNotFoundException;
 import com.example.doctorservice.repository.DoctorRepository;
 import com.example.doctorservice.service.DoctorService;
 import com.example.doctorservice.utils.mappers.DoctorMapper;
@@ -22,5 +24,12 @@ public class DoctorServiceImpl implements DoctorService {
         return doctorRepository.findAll()
                 .stream().map(doctorMapper::toDoctorResponseDTO)
                 .toList();
+    }
+
+    @Override
+    public DoctorResponseDTO getDoctorById(Long id) {
+        Doctor doctor = doctorRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Doctor not found"));
+        return  doctorMapper.toDoctorResponseDTO(doctor);
     }
 }

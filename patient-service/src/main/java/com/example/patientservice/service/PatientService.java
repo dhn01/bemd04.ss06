@@ -5,4 +5,6 @@ import com.example.patientservice.dto.res.PatientResponseDTO;
 
 public interface PatientService {
     PatientResponseDTO createPatient(PatientCreateRequestDTO patientCreateRequestDTO);
+
+    PatientResponseDTO getPatientById(Long id);
 }

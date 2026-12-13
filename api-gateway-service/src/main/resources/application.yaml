@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: api-gateway-service
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          routes:
+            - id: doctor-service-route
+              uri:
+                lb:DoctorService
+              predicates:
+                - Path=/api/v1/doctors/**
+              filters:
+                - AddRequestHeader=X-Source, gateway
+                - AddResponseHeader=X-Handled-By, edge-gateway
+                - RewritePath=/v1/doctor-api/(?<seg>.*), /api/v1/doctors/${seg}
+            - id: patient-service-route
+              uri:
+                lb:PatientService
+              predicates:
+                - Path=/api/v1/patients/**
+              filters:
+                - AddRequestHeader=X-Source, gateway
+                - AddResponseHeader=X-Handled-By, edge-gateway
+                - RewritePath=/v1/patient-api/(?<seg>.*), /api/v1/patients/${seg}
+            - id: appointment-service-route
+              uri:
+                lb:AppointmentService
+              predicates:
+                - Path=/api/v1/appointments/**
+              filters:
+                - AddRequestHeader=X-Source, gateway
+                - AddResponseHeader=X-Handled-By, edge-gateway
+                - RewritePath=/v1/appointment-api/(?<seg>.*), /api/v1/appointments/${seg}
+server:
+  port: 8080
+eureka:
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
