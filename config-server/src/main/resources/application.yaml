@@ -17,3 +17,5 @@ eureka:
     register-with-eureka: true
     service-url:
       defaultZone: http://localhost:8761/eureka/
+encrypt:
+  key: Th7wVK9tp2uCMGC5uZYKSnvJNO4jwKJNQuz3uJ41eO0=

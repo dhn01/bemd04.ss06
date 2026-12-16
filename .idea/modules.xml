@@ -5,6 +5,7 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/config-server.main.iml" filepath="$PROJECT_DIR$/.idea/modules/config-server.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/doctor-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/doctor-service.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/hospital.iml" filepath="$PROJECT_DIR$/.idea/hospital.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/patient-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/patient-service.main.iml" />
     </modules>
   </component>
 </project>
