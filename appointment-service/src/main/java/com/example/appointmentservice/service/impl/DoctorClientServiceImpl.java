@@ -27,7 +27,7 @@ public class DoctorClientServiceImpl implements DoctorClientService {
         return doctorClient.getDoctorById(doctorId);
     }
 
-    public DoctorResponseDTO getDoctorFallback(Exception e) {
+    public DoctorResponseDTO getDoctorFallback(Long doctorId, Throwable e) {
         log.warn("Doctor-Service is unavailable: {}", e.getMessage());
         throw new ResponseStatusException(
                 HttpStatus.SERVICE_UNAVAILABLE,
