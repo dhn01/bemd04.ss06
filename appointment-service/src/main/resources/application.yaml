@@ -43,6 +43,10 @@ resilience4j:
         wait-duration: 2s
         retry-exceptions:
           - org.springframework.web.client.ResourceAccessException
+  timelimiter:
+    instances:
+      insuranceTimeout:
+        timeout-duration: 1s
 logging:
   level:
     io:
