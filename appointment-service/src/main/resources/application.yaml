@@ -36,6 +36,13 @@ resilience4j:
         permitted-number-of-calls-in-half-open-state: 3
         sliding-window-type: count_based
         sliding-window-size: 5
+  retry:
+    instances:
+      patientRetry:
+        max-attempts: 3
+        wait-duration: 2s
+        retry-exceptions:
+          - org.springframework.web.client.ResourceAccessException
 logging:
   level:
     io:

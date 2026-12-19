@@ -35,7 +35,7 @@ public class AppointmentServiceImpl implements AppointmentService {
 
     @Override
     public AppointmentResponseDTO createAppointment(AppointmentRequestDTO appointmentRequestDTO) {
-        DoctorResponseDTO doctorResponseDTO = doctorClientService.getDoctorWithCircuitBreaker(appointmentRequestDTO.doctorId());
+        DoctorResponseDTO doctorResponseDTO = doctorClientService.getDoctorWithCircuitBreaker(appointmentRequestDTO.doctorId()).;
         PatientResponseDTO patientResponseDTO = patientClient.getPatientById(appointmentRequestDTO.patientId());
 
         Appointment appointment = appointmentMapper.toAppointment(appointmentRequestDTO);
