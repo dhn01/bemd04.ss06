@@ -12,31 +12,31 @@ spring:
           routes:
             - id: doctor-service-route
               uri:
-                lb:DoctorService
+                lb:doctor-service
               predicates:
                 - Path=/api/v1/doctors/**
               filters:
                 - AddRequestHeader=X-Source, gateway
                 - AddResponseHeader=X-Handled-By, edge-gateway
-                - RewritePath=/v1/doctor-api/(?<seg>.*), /api/v1/doctors/${seg}
+                - RewritePath=/api/v1/doctor-api/(?<seg>.*), /api/v1/doctors/${seg}
             - id: patient-service-route
               uri:
-                lb:PatientService
+                lb:patient-service
               predicates:
                 - Path=/api/v1/patients/**
               filters:
                 - AddRequestHeader=X-Source, gateway
                 - AddResponseHeader=X-Handled-By, edge-gateway
-                - RewritePath=/v1/patient-api/(?<seg>.*), /api/v1/patients/${seg}
+                - RewritePath=/api/v1/patient-api/(?<seg>.*), /api/v1/patients/${seg}
             - id: appointment-service-route
               uri:
-                lb:AppointmentService
+                lb:appointment-service
               predicates:
                 - Path=/api/v1/appointments/**
               filters:
                 - AddRequestHeader=X-Source, gateway
                 - AddResponseHeader=X-Handled-By, edge-gateway
-                - RewritePath=/v1/appointment-api/(?<seg>.*), /api/v1/appointments/${seg}
+                - RewritePath=/api/v1/appointment-api/(?<seg>.*), /api/v1/appointments/${seg}
 server:
   port: 8080
 eureka:
